@@ -267,8 +267,16 @@ runs, all optimal. Relative profit loss (P0 − Pε)/P0, mean of the six instanc
 | 60 % | 83.8 % | 85.7 % | 83.3 % |
 
 - **The loss grows as capacity tightens**, gradually: 8 % → 24 % → 84 % for mixed.
-- Inseparable loses least and intree most at every capacity level. The gap between the policies is
-  largest at 80 % and nearly gone at 60 %.
+- On average inseparable loses least and intree most at every capacity level. The gap between the
+  policies is largest at 80 % and nearly gone at 60 %.
+- **Per network the policies mostly tie.** At every capacity level mixed loses less than intree in
+  two of the six networks and the same in the other four; inseparable loses less than mixed in two
+  or three and the same in the rest. Mixed never loses more than intree, and inseparable never more
+  than mixed. Which networks differ changes with the level, and one network can drive the mean: at
+  80 % the mean gap of mixed over intree (6.1 pp) comes almost all from seed 2 (35.7 % against
+  71.3 %). Medians, mixed / intree / inseparable: 5.4 / 6.3 / 5.2 % at published, 6.8 / 7.7 / 6.8 %
+  at 100 %, 28.6 / 29.1 / 22.9 % at 80 %, 59.8 / 60.6 / 58.5 % at 60 %. The 60 % means (about
+  84 %) are pulled up by seed 5 (198 %) and seed 2 (111 %).
 - Tight capacity narrows the curves: S_min falls from 36.4 % to 28.9 % and S_max from 47.0 % to
   37.9 % (mixed, 100 % against 60 %). Without any service requirement, mixed already loses 7.5 %
   of its profit at 80 % and 15.5 % at 60 % (against published capacities).
