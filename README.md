@@ -238,7 +238,7 @@ Mixed policy, fractional trains, Gurobi with 600 s per call; means over 3-5 netw
 `rq3_experiments.py` keeps profit maximisation as the objective and adds
 served ≥ ε × total demand (ε-constraint). For every instance, capacity level and policy it solves
 both ends of the profit–service curve and every ε of one common grid between them, and writes
-`results/rq3_relative_loss_runs<setting>.csv`, `..._curves<setting>.csv` and two figures. The
+`results/rq3_runs<setting>.csv`, `rq3_curves<setting>.csv` and two figures (`rq3_frontiers`, `rq3_summary`). The
 settings are taken from `rq1_experiments.py`, so RQ3 always matches RQ1; `--trains`, `--tracks`,
 `--scaling` and `--network german` select others. An earlier version of this
 script (five ε per curve at 100 % and 60 % only, its own settings) was replaced by this one.

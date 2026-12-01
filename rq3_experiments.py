@@ -35,10 +35,10 @@ so RQ3 always matches RQ1's main results. To prepare the other settings the team
     python rq3_experiments.py --network german    # German network, set up as rq1_german.py
 
 Outputs (results/, the suffix names the setting, e.g. _fractional_tracks_peak):
-  rq3_relative_loss_runs.csv      one row per curve and eps
-  rq3_relative_loss_curves.csv    one row per curve: P0, S_min, S_max
-  rq3_relative_loss_frontiers.png one row per instance, one panel per capacity level
-  rq3_relative_loss_summary.png   mean loss_own and loss_ref at the highest eps every curve reaches
+  rq3_runs.csv               one row per curve and eps
+  rq3_curves.csv             one row per curve: P0, S_min, S_max
+  rq3_frontiers.png          one row per instance, one panel per capacity level
+  rq3_summary.png            mean loss_own and loss_ref at the highest eps every curve reaches
 """
 import argparse
 import math
@@ -313,16 +313,16 @@ def main():
     runs = pd.DataFrame(all_rows).assign(**setting)
     curves = pd.DataFrame(all_curves).assign(**setting)
 
-    runs.to_csv(rq1.RESULTS / f"rq3_relative_loss_runs{tag}.csv", index=False)
-    curves.to_csv(rq1.RESULTS / f"rq3_relative_loss_curves{tag}.csv", index=False)
+    runs.to_csv(rq1.RESULTS / f"rq3_runs{tag}.csv", index=False)
+    curves.to_csv(rq1.RESULTS / f"rq3_curves{tag}.csv", index=False)
     top = common_top(runs, curves)
-    plot_frontiers(runs, rq1.RESULTS / f"rq3_relative_loss_frontiers{tag}.png")
-    plot_summary(top, rq1.RESULTS / f"rq3_relative_loss_summary{tag}.png")
+    plot_frontiers(runs, rq1.RESULTS / f"rq3_frontiers{tag}.png")
+    plot_summary(top, rq1.RESULTS / f"rq3_summary{tag}.png")
     print_summary(curves, top)
 
     solved = runs[runs["status"] != "not binding"]
     print(f"\n{len(solved)} eps runs, not proven optimal: {int((solved['status'] != 'optimal').sum())}")
-    print(f"Saved results/rq3_relative_loss_*{tag}.csv and .png")
+    print(f"Saved results/rq3_*{tag}.csv and .png")
 
 
 if __name__ == "__main__":

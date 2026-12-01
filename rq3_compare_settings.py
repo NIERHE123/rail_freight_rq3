@@ -2,7 +2,7 @@
 
     python rq3_compare_settings.py
 
-Reads every results/rq3_relative_loss_runs_<setting>.csv written by rq3_experiments.py and
+Reads every results/rq3_runs_<setting>.csv written by rq3_experiments.py and
 puts the headline numbers of all settings side by side:
   - loss_own = (P0 - P_eps) / P0 at the highest eps every curve of an instance reaches,
     mean of the instances (the proposal's measure)
@@ -24,12 +24,12 @@ def level(value):
 
 def main():
     tables = []
-    for path in sorted(RESULTS.glob("rq3_relative_loss_runs_*.csv")):
+    for path in sorted(RESULTS.glob("rq3_runs_*.csv")):
         runs = pd.read_csv(path)
         curves = pd.read_csv(path.with_name(path.name.replace("_runs_", "_curves_")))
         for table in (runs, curves):
             table["capacity_level"] = table["capacity_level"].map(level)
-        setting = path.stem.replace("rq3_relative_loss_runs_", "")
+        setting = path.stem.replace("rq3_runs_", "")
         top = rq3l.common_top(runs, curves)
         loss = top.groupby(["capacity_level", "policy"])["loss_own"].mean()
         ceiling = curves.groupby(["capacity_level", "policy"])["S_max"].mean()
