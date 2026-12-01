@@ -25,6 +25,8 @@ def level(value):
 def main():
     tables = []
     for path in sorted(RESULTS.glob("rq3_runs_*.csv")):
+        if "german" in path.stem:  # one setting only, nothing to compare
+            continue
         runs = pd.read_csv(path)
         curves = pd.read_csv(path.with_name(path.name.replace("_runs_", "_curves_")))
         for table in (runs, curves):
