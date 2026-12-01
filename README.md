@@ -247,7 +247,8 @@ How the curves are defined:
 
 - **Left end:** maximise profit without ε → profit P0 and the share of demand it serves, S_min.
 - **Right end:** the largest share of demand that can be served at all, S_max (all costs 0,
-  revenue = cars). `check_rq3_ceilings.py` solves it separately as a check; both agree.
+  revenue = cars). `check_rq3_ceilings.py` solves it separately, without the track limit, as a
+  check; both agree for the settings without the track limit.
 - **Grid:** ε one percentage point (pp) apart, the same for every curve of an instance, so curves
   can be compared at the same ε. For ε ≤ S_min the constraint does not bind and Pε = P0.
 - **Metric:** relative profit loss (P0 − Pε)/P0 with the curve's own P0 (the proposal's measure),
