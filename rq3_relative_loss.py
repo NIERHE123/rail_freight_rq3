@@ -4,10 +4,8 @@
 
 The proposal measures the profit-service trade-off by the relative profit loss
 (P0 - P_eps) / P0 and expects it to grow under tight yard capacity and to be smaller for the
-mixed policy than for a single policy. rq3_experiments.py samples five eps targets inside each
-curve's own range, so two curves are never solved at the same eps. Here every curve of an
-instance is solved on the same grid of eps values (one percentage point apart), so curves can
-be compared point by point.
+mixed policy than for a single policy. Every curve of an instance is solved on the same grid
+of eps values (one percentage point apart), so curves can be compared point by point.
 
 For every instance, capacity level and policy (one "curve"):
   1. P0, S_min  maximise profit without eps: the left end of the curve
@@ -51,14 +49,13 @@ import numpy as np
 import pandas as pd
 
 import rq1_experiments as rq1
-import rq3_experiments as rq3
 from model import solve
 from read_data import read_data
 
 
 # ---- experiment settings ----
-INSTANCES = rq3.INSTANCES          # the paper's case and five random networks
-POLICIES = rq3.POLICIES            # mixed, intree, inseparable
+INSTANCES = rq1.INSTANCES          # the paper's case and five random networks, as in RQ1
+POLICIES = rq1.POLICIES            # mixed, intree, inseparable
 # The same levels as RQ1: "published", 1.0, 0.8, 0.6 ("none" = no yard limit can be added)
 CAPACITY_LEVELS = rq1.CAPACITY_LEVELS
 # Taken from RQ1 (can be changed on the command line, see main()):
@@ -127,7 +124,7 @@ def share(result):
 
 def run_instance(instance):
     """Solve all curves of one instance on a common eps grid."""
-    base = read_data(rq3.DATA / instance)
+    base = read_data(rq1.DATA / instance)
     free = cars_only(base)
     # capacity levels are scaled from this plan; as in RQ1 it is solved without a track limit
     reference = solve(base, policy="mixed", integer_trains=INTEGER_TRAINS, time_limit=TIME_LIMIT)
@@ -305,7 +302,7 @@ def main():
     print(f"Setting: {NETWORK} network, {args.trains} trains, track limit {args.tracks}, "
           f"{args.scaling} scaling, eps step {GRID_STEP}", flush=True)
 
-    rq3.RESULTS.mkdir(parents=True, exist_ok=True)
+    rq1.RESULTS.mkdir(parents=True, exist_ok=True)
     all_rows, all_curves = [], []
     for instance in INSTANCES:
         rows, curves = run_instance(instance)
@@ -316,11 +313,11 @@ def main():
     runs = pd.DataFrame(all_rows).assign(**setting)
     curves = pd.DataFrame(all_curves).assign(**setting)
 
-    runs.to_csv(rq3.RESULTS / f"rq3_relative_loss_runs{tag}.csv", index=False)
-    curves.to_csv(rq3.RESULTS / f"rq3_relative_loss_curves{tag}.csv", index=False)
+    runs.to_csv(rq1.RESULTS / f"rq3_relative_loss_runs{tag}.csv", index=False)
+    curves.to_csv(rq1.RESULTS / f"rq3_relative_loss_curves{tag}.csv", index=False)
     top = common_top(runs, curves)
-    plot_frontiers(runs, rq3.RESULTS / f"rq3_relative_loss_frontiers{tag}.png")
-    plot_summary(top, rq3.RESULTS / f"rq3_relative_loss_summary{tag}.png")
+    plot_frontiers(runs, rq1.RESULTS / f"rq3_relative_loss_frontiers{tag}.png")
+    plot_summary(top, rq1.RESULTS / f"rq3_relative_loss_summary{tag}.png")
     print_summary(curves, top)
 
     solved = runs[runs["status"] != "not binding"]

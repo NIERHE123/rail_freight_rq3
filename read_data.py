@@ -15,7 +15,7 @@ CARS_PER_TRACK_DAY = 76
 
 def tracks_from_capacity(classification_capacity):
     """Estimated number of classification tracks of a station: capacity / 76, rounded down.
-    The one rule used by every script (generate_instance.py, rq1_experiments.py, rq3_experiments.py)."""
+    The one rule used by every script (generate_instance.py, rq1_experiments.py; rq3_relative_loss.py through RQ1)."""
     return math.floor(classification_capacity / CARS_PER_TRACK_DAY)
 
 
