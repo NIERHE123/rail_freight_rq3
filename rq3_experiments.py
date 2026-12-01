@@ -1,6 +1,6 @@
 """RQ3: relative profit loss (P0 - P_eps) / P0 on a common epsilon grid.
 
-    python rq3_relative_loss.py
+    python rq3_experiments.py
 
 The proposal measures the profit-service trade-off by the relative profit loss
 (P0 - P_eps) / P0 and expects it to grow under tight yard capacity and to be smaller for the
@@ -29,10 +29,10 @@ curves (at most 50 % used), so "published" gives the same results as no yard lim
 Settings: by default the same as rq1_experiments.py (trains, track limit, capacity scaling),
 so RQ3 always matches RQ1's main results. To prepare the other settings the team may choose:
 
-    python rq3_relative_loss.py --trains whole      # whole trains instead of fractional
-    python rq3_relative_loss.py --tracks off        # no track limit
-    python rq3_relative_loss.py --scaling station   # capacity scaled per station
-    python rq3_relative_loss.py --network german    # German network, set up as rq1_german.py
+    python rq3_experiments.py --trains whole      # whole trains instead of fractional
+    python rq3_experiments.py --tracks off        # no track limit
+    python rq3_experiments.py --scaling station   # capacity scaled per station
+    python rq3_experiments.py --network german    # German network, set up as rq1_german.py
 
 Outputs (results/, the suffix names the setting, e.g. _fractional_tracks_peak):
   rq3_relative_loss_runs.csv      one row per curve and eps

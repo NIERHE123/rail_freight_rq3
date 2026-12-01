@@ -6,7 +6,7 @@ Solved directly: all costs are set to 0 and the revenue of a demand to its cars,
 Level "none" = without yard limits: what is then still not served cannot be carried on this
 network (no connection, maximal frequencies, time limits). Capacity levels 1.0 and 0.6 are scaled
 as in RQ1 (rq1_experiments.set_capacity) from the profit-maximising plan with the original costs.
-rq3_relative_loss.py solves the same ceilings (S_max) for every curve; this script is an
+rq3_experiments.py solves the same ceilings (S_max) for every curve; this script is an
 independent check of them, also with whole trains and without any yard limit. Output: results/rq3_exact_ceilings.csv.
 """
 import pandas as pd

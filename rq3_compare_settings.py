@@ -2,7 +2,7 @@
 
     python rq3_compare_settings.py
 
-Reads every results/rq3_relative_loss_runs_<setting>.csv written by rq3_relative_loss.py and
+Reads every results/rq3_relative_loss_runs_<setting>.csv written by rq3_experiments.py and
 puts the headline numbers of all settings side by side:
   - loss_own = (P0 - P_eps) / P0 at the highest eps every curve of an instance reaches,
     mean of the instances (the proposal's measure)
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-import rq3_relative_loss as rq3l
+import rq3_experiments as rq3l
 
 RESULTS = Path(__file__).parent / "results"
 

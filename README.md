@@ -32,7 +32,7 @@ A value without a source is left blank, not guessed.
 | `compare_tracks.py` | RQ1 runs without and with the track limit, side by side |
 | `greedy.py` | Greedy heuristic for stage 2 (Algorithm 2 of the base paper), used by `two_stage.py` |
 | `rq2_experiments.py` | RQ2: exact model against the two-stage methods on all generated networks; saves tables and figures |
-| `rq3_relative_loss.py` | RQ3: profit–service frontier with the ε-constraint and the relative profit loss (P0 − Pε)/P0, same settings as RQ1 |
+| `rq3_experiments.py` | RQ3: profit–service frontier with the ε-constraint and the relative profit loss (P0 − Pε)/P0, same settings as RQ1 |
 | `rq3_compare_settings.py` | RQ3: compares the relative profit loss across train, track and scaling settings |
 | `check_rq3_ceilings.py` | RQ3 check: solves the largest share of demand that can be served directly, with and without yard limits |
 
@@ -47,7 +47,7 @@ python rq1_experiments.py
 python generate_instance.py
 python rq2_experiments.py
 python build_german_instance.py   # after data/german/build_distances.py
-python rq3_relative_loss.py
+python rq3_experiments.py
 ```
 
 The instance folder, `EPS` and `CAPACITY_FACTOR` are set at the top of `main.py`.
@@ -235,13 +235,13 @@ Mixed policy, fractional trains, Gurobi with 600 s per call; means over 3-5 netw
 
 ## RQ3 experiments
 
-`rq3_relative_loss.py` keeps profit maximisation as the objective and adds
+`rq3_experiments.py` keeps profit maximisation as the objective and adds
 served ≥ ε × total demand (ε-constraint). For every instance, capacity level and policy it solves
 both ends of the profit–service curve and every ε of one common grid between them, and writes
 `results/rq3_relative_loss_runs<setting>.csv`, `..._curves<setting>.csv` and two figures. The
 settings are taken from `rq1_experiments.py`, so RQ3 always matches RQ1; `--trains`, `--tracks`,
-`--scaling` and `--network german` select others. An earlier script, `rq3_experiments.py` (five ε
-per curve at 100 % and 60 % only), was replaced by this one and removed.
+`--scaling` and `--network german` select others. An earlier version of this
+script (five ε per curve at 100 % and 60 % only, its own settings) was replaced by this one.
 
 How the curves are defined:
 
@@ -255,7 +255,7 @@ How the curves are defined:
 
 ### First results (preliminary): the paper's case and five random instances
 
-`rq3_relative_loss.py` with RQ1's setting (fractional trains, track limit, peak scaling): 889 ε
+`rq3_experiments.py` with RQ1's setting (fractional trains, track limit, peak scaling): 889 ε
 runs, all optimal. Relative profit loss (P0 − Pε)/P0, mean of the six instances, at the highest
 ε every curve reaches (37, 15, 42, 29, 35 and 65 %):
 
@@ -373,7 +373,7 @@ capacity level. Profit advantage of mixed over intree, mean of the three demand 
 
 ### RQ3 on the German network (preliminary)
 
-`rq3_relative_loss.py --network german --grid 0.005`, set up as `rq1_german.py`: fractional
+`rq3_experiments.py --network german --grid 0.005`, set up as `rq1_german.py`: fractional
 trains, real track counts fixed at every capacity level, 120 s per run, ε 0.5 pp apart. 227 ε runs,
 all optimal. The common ε lies below most curves' S_min here, so the loss is taken at each curve's
 own S_max. Relative profit loss, mean of the three demand sets:
